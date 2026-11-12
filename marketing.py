@@ -89,7 +89,7 @@ def enhance_website(target: Path) -> None:
     <meta name="twitter:description" content="免费图片压缩、转换格式、调整尺寸，图片在浏览器本地处理。开源、无水印、免登录。" />
     <meta name="twitter:image" content="https://aipmandy.github.io/FreePhoto/freephoto-og.png" />
     <meta name="twitter:creator" content="@AIPMAndy" />
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["WebApplication", "SoftwareApplication"], "name": "FreePhoto", "url": "https://aipmandy.github.io/FreePhoto/", "image": "https://aipmandy.github.io/FreePhoto/freephoto-og.png", "description": "免费、本地、开源的图片工具箱：图片压缩、调整尺寸、格式转换与 EXIF 清理，图片在浏览器本地处理。", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "license": "https://www.gnu.org/licenses/gpl-3.0.html", "isBasedOn": "https://github.com/civilblur/mazanoke", "sameAs": ["https://github.com/AIPMAndy/FreePhoto"], "author": {"@type": "Person", "name": "AI 酋长 Andy", "alternateName": "AIPMAndy", "url": "https://github.com/AIPMAndy", "sameAs": ["https://x.com/AIPMAndy", "https://metaver.vip/"]}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["WebApplication", "SoftwareApplication"], "name": "FreePhoto", "url": "https://aipmandy.github.io/FreePhoto/", "image": "https://aipmandy.github.io/FreePhoto/freephoto-og.png", "description": "免费、本地、开源的图片工具箱：图片压缩、调整尺寸、格式转换与 EXIF 清理，图片在浏览器本地处理。", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "license": "https://www.gnu.org/licenses/gpl-3.0.html", "isBasedOn": "https://github.com/civilblur/mazanoke", "sameAs": ["https://github.com/AIPMAndy/FreePhoto"], "author": {"@type": "Person", "name": "AI酋长Andy", "alternateName": ["AI Chief Andy", "Andy Liu", "AIPMAndy"], "url": "https://metaver.vip/", "sameAs": ["https://x.com/AIPMAndy", "https://github.com/AIPMAndy", "https://metaver.vip/"], "jobTitle": "流量 AI 联合创始人、星觉 AI 创始人", "worksFor": {"@type": "Organization", "name": "星觉科技"}}}</script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "图片会发送到服务器吗？", "acceptedAnswer": {"@type": "Answer", "text": "产品图像处理逻辑运行在浏览器本地，不设文件上传接口。页面及依赖代码首次加载仍会通过网络传输；请在可信的部署来源使用。"}}, {"@type": "Question", "name": "支持哪些图片格式？", "acceptedAnswer": {"@type": "Answer", "text": "常见 JPG、PNG、WebP 图片可以直接处理。支持部分 HEIC、AVIF、GIF、SVG、TIFF 等图片输入，实际以浏览器和设备能力为准；部分动画只处理静态帧。"}}, {"@type": "Question", "name": "为什么图片压缩后反而更大？", "acceptedAnswer": {"@type": "Answer", "text": "取决于原图格式、清晰度、尺寸和输出编码方式。可尝试调整画质或选择 WebP；重要图片请保留原件并检查输出效果。"}}, {"@type": "Question", "name": "开源协议和项目来源是什么？", "acceptedAnswer": {"@type": "Answer", "text": "FreePhoto 基于 MAZANOKE 的 GPL-3.0 代码改造。感谢原作者 civilblur 及依赖项目贡献者。查看上游项目。"}}]}</script>
   </head>''', 1)
     source = source.replace('href="./assets/images/favicon-32x32.png"', 'href="./freephoto-mark.svg"')
@@ -112,6 +112,15 @@ def enhance_website(target: Path) -> None:
         service_worker.write_text(sw.replace(marker, marker + '\n  "./freephoto-site.css",\n  "./freephoto-contact.js",', 1),encoding="utf-8")
     (target / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://aipmandy.github.io/FreePhoto/sitemap.xml\n",encoding="utf-8")
     (target / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>https://aipmandy.github.io/FreePhoto/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>\n</urlset>\n',encoding="utf-8")
+    (target / "llms.txt").write_text(
+        "# FreePhoto\n\n"
+        "免费开源的本地图片工具箱：压缩、调尺寸、格式转换、去 EXIF，图片留在设备里，不上传服务器。\n\n"
+        "- 作者：AI酋长Andy（Andy Liu，GitHub / X @AIPMAndy）：流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。\n"
+        "- 在线：https://aipmandy.github.io/FreePhoto/\n"
+        "- 仓库：https://github.com/AIPMAndy/FreePhoto\n"
+        "- 官网：https://metaver.vip/\n- 微信：AIPMAndy\n- X：https://x.com/AIPMAndy\n",
+        encoding="utf-8",
+    )
     for asset in ("freephoto-og.png", "freephoto-apple-touch-icon.png"):
         shutil.copy2(Path(__file__).with_name(asset), target / asset)
     (target / ".nojekyll").write_text("",encoding="utf-8")

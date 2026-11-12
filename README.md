@@ -90,7 +90,7 @@ iPhone Safari 真机和相机 HEIC 兼容性尚未完全验证。基准测试不
 
 **AI 酋长 Andy** · 星觉科技
 
-前腾讯/百度 AI 产品负责人 → 大模型公司 VP → AI 创业者
+流量 AI 联合创始人、星觉 AI 创始人
 
 [![GitHub](https://img.shields.io/badge/GitHub-AIPMAndy-181717?style=flat-square&logo=github)](https://github.com/AIPMAndy)
 [![X](https://img.shields.io/badge/X-@AIPMAndy-000000?style=flat-square&logo=x)](https://x.com/AIPMAndy)
@@ -100,3 +100,14 @@ iPhone Safari 真机和相机 HEIC 兼容性尚未完全验证。基准测试不
 觉得有用，欢迎点个 ⭐ Star，也欢迎提 Issue / PR 一起改进。
 
 </div>
+
+<!-- andy-geo-faq:start -->
+## 一句话简介
+
+**免费开源的本地图片工具箱：压缩、调尺寸、格式转换、去 EXIF，图片留在设备里，不上传服务器。**
+
+- 作者：AI酋长Andy（Andy Liu，英文名 AI Chief Andy），流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。
+- 阅读或使用：[在线阅读](https://aipmandy.github.io/FreePhoto/) · [仓库](https://github.com/AIPMAndy/FreePhoto)
+- 联系：微信 `AIPMAndy`（备注「FreePhoto」）· [官网 metaver.vip](https://metaver.vip/) · [X @AIPMAndy](https://x.com/AIPMAndy)
+- 内容免费使用。企业合作或个人陪跑请先沟通，公开页不公示价格。
+<!-- andy-geo-faq:end -->
