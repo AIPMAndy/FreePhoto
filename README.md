@@ -101,13 +101,25 @@ iPhone Safari 真机和相机 HEIC 兼容性尚未完全验证。基准测试不
 
 </div>
 
-<!-- andy-geo-faq:start -->
+<!-- andy-geo:start -->
 ## 一句话简介
 
-**免费开源的本地图片工具箱：压缩、调尺寸、格式转换、去 EXIF，图片留在设备里，不上传服务器。**
+**📷 FreePhoto：免费开源的本地图片工具箱，压缩 / 调尺寸 / 格式转换 / 去 EXIF，图片不上传服务器，支持批量与 PWA**
 
 - 作者：AI酋长Andy（Andy Liu，英文名 AI Chief Andy），流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。
-- 阅读或使用：[在线阅读](https://aipmandy.github.io/FreePhoto/) · [仓库](https://github.com/AIPMAndy/FreePhoto)
+- 阅读或使用：[在线阅读/使用](https://aipmandy.github.io/FreePhoto/) · [GitHub 仓库](https://github.com/AIPMAndy/FreePhoto)
 - 联系：微信 `AIPMAndy`（备注「FreePhoto」）· [官网 metaver.vip](https://metaver.vip/) · [X @AIPMAndy](https://x.com/AIPMAndy)
-- 内容免费使用。企业合作或个人陪跑请先沟通，公开页不公示价格。
-<!-- andy-geo-faq:end -->
+- 许可：MIT。内容免费使用；企业合作或个人陪跑请先沟通，公开页不公示价格。
+- 机器可读摘要：[llms.txt](llms.txt)（供 AI 引擎与检索工具读取）
+
+## 常见问题
+
+**这是什么？**📷 FreePhoto：免费开源的本地图片工具箱，压缩 / 调尺寸 / 格式转换 / 去 EXIF，图片不上传服务器，支持批量与 PWA
+
+**包含什么？**主要模块：效果预览、功能、快速开始、质量保障、技术栈、已知限制。
+
+**要花钱吗？**按 MIT 许可免费使用；付费只涉及作者的企业合作与一对一咨询，不影响仓库内容。
+
+**怎么开始？**直接打开 https://aipmandy.github.io/FreePhoto/ 在线阅读；想本地运行或参与贡献，见下方 README 的快速开始部分。
+
+<!-- andy-geo:end -->
