@@ -54,7 +54,7 @@ DETAILS = """<section class="fp-lower" aria-label="FreePhoto 产品说明">
     </div>
   </section>
   <div class="fp-endnote"><strong>FreePhoto.</strong><span>免费使用 · 公开代码 · 官网 metaver.vip · 微信 AIPMAndy</span>
-    <div><a href="https://github.com/AIPMAndy/FreePhoto" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a><a href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">个人官网 ↗</a></div>
+    <div><a href="https://github.com/AIPMAndy/FreePhoto" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a><a href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">个人官网 ↗</a> · <a href="https://www.a6no1.cn/" target="_blank" rel="noopener noreferrer">公司官网 ↗</a> · <a href="https://metaver.vip/services" target="_blank" rel="noopener noreferrer">咨询与服务 ↗</a></div>
   </div>
 </section>"""
 
@@ -72,6 +72,7 @@ def enhance_website(target: Path) -> None:
         raise RuntimeError("Missing FreePhoto theme marker")
     source = source.replace(target_marker, target_marker + '\n    <link rel="stylesheet" href="./freephoto-site.css" />', 1)
     source = source.replace('</head>', '''<link rel="canonical" href="https://aipmandy.github.io/FreePhoto/" />
+    <link rel="alternate" type="text/plain" href="https://aipmandy.github.io/FreePhoto/llms.txt" title="llms.txt" />
     <meta name="keywords" content="免费图片压缩,在线图片压缩,图片格式转换,WebP转换,HEIC转JPG,调整图片尺寸,批量压缩图片,去除EXIF,本地图片处理,FreePhoto" />
     <meta name="author" content="AI 酋长 Andy" />
     <meta property="og:type" content="website" />
@@ -112,15 +113,7 @@ def enhance_website(target: Path) -> None:
         service_worker.write_text(sw.replace(marker, marker + '\n  "./freephoto-site.css",\n  "./freephoto-contact.js",', 1),encoding="utf-8")
     (target / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://aipmandy.github.io/FreePhoto/sitemap.xml\n",encoding="utf-8")
     (target / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>https://aipmandy.github.io/FreePhoto/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>\n</urlset>\n',encoding="utf-8")
-    (target / "llms.txt").write_text(
-        "# FreePhoto\n\n"
-        "免费开源的本地图片工具箱：压缩、调尺寸、格式转换、去 EXIF，图片留在设备里，不上传服务器。\n\n"
-        "- 作者：AI酋长Andy（Andy Liu，GitHub / X @AIPMAndy）：流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。\n"
-        "- 在线：https://aipmandy.github.io/FreePhoto/\n"
-        "- 仓库：https://github.com/AIPMAndy/FreePhoto\n"
-        "- 官网：https://metaver.vip/\n- 微信：AIPMAndy\n- X：https://x.com/AIPMAndy\n",
-        encoding="utf-8",
-    )
+    shutil.copyfile(Path(__file__).with_name("llms.txt"), target / "llms.txt")
     for asset in ("freephoto-og.png", "freephoto-apple-touch-icon.png"):
         shutil.copy2(Path(__file__).with_name(asset), target / asset)
     (target / ".nojekyll").write_text("",encoding="utf-8")
