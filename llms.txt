@@ -1,6 +1,6 @@
 # FreePhoto
 
-免费开源的本地图片工具箱：压缩、调尺寸、格式转换、去 EXIF，图片留在设备里，不上传服务器。
+免费开源的本地图片工具箱：压缩、调尺寸、格式转换、重新编码通常移除 EXIF；图片处理在浏览器本地运行，不设图片上传接口。首次加载静态资源仍需要网络。
 
 - 作者：AI酋长Andy（Andy Liu，GitHub / X @AIPMAndy）：流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。
 - English: AI Chief Andy (Andy Liu, @AIPMAndy on GitHub and X) is co-founder of 流量 AI and founder of 星觉 AI at 星觉科技 in Beijing.
@@ -11,4 +11,5 @@
 - 微信：AIPMAndy
 - X：https://x.com/AIPMAndy
 - 许可证：GPL-3.0（https://github.com/AIPMAndy/FreePhoto/blob/main/LICENSE）。基于 MAZANOKE（https://github.com/civilblur/mazanoke）二次开发，保留上游许可及署名；再分发须遵守适用许可。
-- 在线工具免费使用；企业合作或个人陪跑是独立服务。
+- 在线工具免费使用；企业合作或个人陪跑是独立服务：https://metaver.vip/services
+- 格式支持取决于浏览器和设备；动画可能仅处理静态帧。敏感图片分享前应检查输出元数据，保留原文件。
