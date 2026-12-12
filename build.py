@@ -60,7 +60,7 @@ def patch_site(target: Path) -> None:
     if sw_path.exists():
         sw = sw_path.read_text(encoding='utf-8')
         # Base-path-safe PWA assets and versioned cache for FreePhoto release.
-        sw = sw.replace('const APP_VERSION = "v1.1.7";', 'const APP_VERSION = "freephoto-0.2.1";')
+        sw = sw.replace('const APP_VERSION = "v1.1.7";', 'const APP_VERSION = "freephoto-0.3.0";')
         sw = sw.replace('mazanoke-cache-', 'freephoto-cache-')
         sw = sw.replace('"/",', '"./",')
         sw = re.sub(r'(?<=")/(?!/)(?=[^"\n]+")', './', sw)

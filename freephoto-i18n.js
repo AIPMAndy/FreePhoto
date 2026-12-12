@@ -35,6 +35,127 @@ document.getElementById('language').addEventListener('click',()=>{
 localize();
 
 const $=id=>document.getElementById(id);
+
+// Optional handoff after a local result. No storage or remote event collector.
+function resultFlow(product) {
+  const node=id=>document.getElementById(id);
+  const receipt=node('nextStep'), brief=node('workBrief'), invite=node('incoming');
+  const fragment=location.hash.slice(1);
+  const shared=fragment.startsWith('try=');
+  const localURL=/^https?:$/.test(location.protocol)?new URL(location.pathname,location.origin):new URL(document.querySelector('link[rel=canonical]').href);
+  const ref=document.referrer;
+  const origin=shared?'shared':ref?(new URL(ref).origin===location.origin?'internal':'external'):'direct';
+  // No file information, free text, IDs, campaign parameters or raw URLs in events.
+  const track=event=>document.dispatchEvent(new CustomEvent('freekit:step',{detail:{product,event,source:origin}}));
+  const text=(id,value)=>{node(id).textContent=value};
+  let shown, invitation, recipe, serial=0;
+  function refresh(){
+    if(shown){
+      const [title,info]=shown();
+      text('resultTitle',title);
+      text('resultDetail',info);
+    }
+    if(invitation)text('incomingInfo',invitation());
+  }
+  function finish(render,code,query='',scroll=true){
+    ++serial;
+    invite.hidden=true;
+    shown=render;
+    localURL.search=query;
+    localURL.hash='try='+code;
+    recipe=localURL.href;
+    text('linkNotice','');
+    node('linkText').hidden=true;
+    receipt.hidden=false;
+    refresh();
+    if(scroll&&!brief.open)requestAnimationFrame(()=>{
+      const box=receipt.getBoundingClientRect();
+      if(box.bottom>innerHeight-72||box.top<4)receipt.scrollIntoView({block:'center',behavior:'instant'});
+    });
+  }
+  function reset(){
+    ++serial;
+    receipt.hidden=true;
+    shown=recipe=null;
+  }
+  function accept(info,action){
+    if(!shared)return;
+    invitation=info||(()=>tx('分享的设置已失效。你仍可以使用下面的工具。','These settings are unavailable. You can still use the tool below.'));
+    node('acceptRecipe').hidden=!action;
+    if(action)node('acceptRecipe').onclick=()=>{
+      if(action()===false)return;
+      track('shared_start');
+      invite.hidden=true;
+    };
+    node('dismissRecipe').onclick=()=>{invite.hidden=true};
+    invite.hidden=false;
+    refresh();
+  }
+  node('shareRecipe').onclick=async()=>{
+    const token=serial,url=recipe;
+    if(!url)return;
+    let ok=false;
+    try{await navigator.clipboard.writeText(url);ok=true}catch{}
+    if(token!==serial)return;
+    node('linkText').hidden=ok;
+    if(ok){
+      track('share_copied');
+      text('linkNotice',tx('链接已复制，不含原图或输入的文字。','Link copied without images or personal text.'));
+    }else{
+      node('linkText').value=url;
+      node('linkText').focus();
+      node('linkText').select();
+      text('linkNotice',tx('请手动复制下方链接。','Copy the link below manually.'));
+    }
+  };
+  const fields=['briefGoal','briefScale','briefWhen'].map(node);
+  function compose(){
+    const choices=fields.map(s=>s.selectedOptions[0].textContent);
+    const ready=fields.every(s=>s.value);
+    node('copyBrief').disabled=!ready;
+    node('draft').hidden=!ready;
+    node('draft').value=ready?tx(
+      `Andy 你好，我在使用 ${product}。想咨询${choices[0]}，目前${choices[1]}，计划${choices[2]}开始。请介绍适合的服务、交付范围和报价。`,
+      `Hi Andy, I use ${product}. I'd like help with ${choices[0]}. ${fields[1].value==='4'?"I'm preparing to publish for the first time.":'I publish '+choices[1]+'.'} I'd like to start ${choices[2]}. Could we discuss scope, deliverables and a quote?`
+    ):'';
+    text('briefStatus','');
+  }
+  fields.forEach(field=>field.addEventListener('change',compose));
+  node('openBrief').onclick=()=>{
+    if(brief.open)return;
+    compose();brief.showModal();track('brief_open');
+  };
+  node('closeBrief').onclick=()=>brief.close();
+  node('copyBrief').onclick=async()=>{
+    const draft=node('draft');
+    if(!draft.value)return;
+    try{
+      await navigator.clipboard.writeText(draft.value);
+      text('briefStatus',tx('需求已复制。请粘贴到官网咨询表单，或自行发送给 Andy。','Copied. Paste it into the consultation form or send it to Andy.'));
+      track('brief_copied');
+    }catch{
+      draft.focus();draft.select();
+      text('briefStatus',tx('请手动复制上方需求。','Copy the draft above manually.'));
+    }
+  };
+  node('consultLink').addEventListener('click',()=>track('consult_visit'));
+  document.addEventListener('languagechanged',()=>{refresh();text('linkNotice','');compose()});
+  // Changing a fragment must not overwrite an open project or replace a private image.
+  window.addEventListener('hashchange',()=>{
+    invite.hidden=true;
+    if(!location.hash.startsWith('#try='))return;
+    invitation=()=>tx('链接已更改。请在新标签页打开，当前编辑会保留。','The link changed. Open it in a new tab to keep this work intact.');
+    node('acceptRecipe').hidden=true;
+    invite.hidden=false;
+    refresh();
+  });
+  track('view');
+  return {accept,finish,reset,track,code:shared?fragment.slice(4):null};
+}
+
+
+const handoff=resultFlow('FreePhoto');
+
 const sample=$('alpine');
 function paintMountain(){
   const g=sample.getContext('2d');
@@ -88,7 +209,7 @@ function paintMountain(){
   g.putImageData(img,0,0);
 }
 paintMountain();
-const sizeLabel=n=>n<1048576?Math.ceil(n/1024)+' KB':(n/1048576).toFixed(2)+' MB';
+const sizeLabel=n=>n<1048576?Math.round(n/1024)+' KB':(n/1048576).toFixed(2)+' MB';
 let sampleFile, previewURL, sequence=0;
 sample.toBlob(blob=>{
   sampleFile=new File([blob],'Alpine.png',{type:'image/png'});
@@ -126,9 +247,70 @@ $('qualitySlider').addEventListener('input',updateSample);
 $('quality').addEventListener('input',updateSample);
 $('quality').addEventListener('change',updateSample);
 $('sampleRun').addEventListener('click',()=>{
+  if(!state.isCompressing&&sampleFile)handoff.track('demo');
   if(!state.isCompressing&&sampleFile)compressImage({target:{files:[sampleFile]}});
 });
 explain();updateSample();
+// A shareable recipe is a strict format, target and optional longest edge.
+const aliases={default:'auto','image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/vnd.microsoft.icon':'ico'};
+const resultSettings=new WeakMap();
+let currentCode;
+function recipeCode(){
+  const type=aliases[getCheckedValue(ui.inputs.formatSelect)];
+  const size=getCheckedValue(ui.inputs.dimensionMethod)==='limit'?Math.round(Number($('limitDimensions').value)):0;
+  const target=getCheckedValue(ui.inputs.compressMethod)==='quality'?'q'+Math.round(Number($('quality').value)):
+    'k'+Math.round(Number($('limitWeight').value)*($('limitWeightUnit').value==='KB'?1:1000));
+  return [type,target,size].join('.');
+}
+function parseRecipe(code){
+  const parts=/^(auto|jpg|png|webp|ico)\.([qk])(\d{1,6})\.(\d{1,5})$/.exec(code);
+  if(!parts)return null;
+  const [_,alias,mode,value,size]=parts;
+  if(Number(size)>30000||(mode==='q'?Number(value)>100:Number(value)<10||Number(value)>100000))return null;
+  return {alias,mode,value:Number(value),size:Number(size)};
+}
+function settingsLabel({alias,mode,value,size}){
+  const format=alias==='auto'?tx('默认格式','Auto'):alias.toUpperCase();
+  return format+' · '+(mode==='q'?tx('画质 ','Quality ')+value+'%':tx('目标 ','Target ')+value+' KB')+(size?' · '+size+' px':'');
+}
+function applyRecipe(recipe){
+  if(state.isCompressing)return false;
+  const {alias,mode,value,size}=recipe;
+  setConvertMethod(Object.keys(aliases).find(k=>aliases[k]===alias));
+  setCompressMethod(mode==='q'?'quality':'limitWeight');
+  if(mode==='q')setQuality(value);
+  else{setWeightUnit('KB');setWeight(value,'KB')}
+  setDimensionMethod(size?'limit':'original');
+  if(size)setLimitDimensions(size);
+  explain();updateSample();return true;
+}
+$('webPreset').onclick=()=>applyRecipe(parseRecipe('webp.q80.0'));
+$('sizePreset').onclick=()=>applyRecipe(parseRecipe('jpg.k500.0'));
+const incomingRecipe=parseRecipe(handoff.code);
+if(incomingRecipe){
+  handoff.accept(()=>tx('共享参数 · ','Shared settings · ')+settingsLabel(incomingRecipe),()=>{
+    if(!sampleFile||!applyRecipe(incomingRecipe))return false;
+    $('sampleRun').click();
+  });
+  $('acceptRecipe').disabled=true;
+  new MutationObserver(()=>{$('acceptRecipe').disabled=$('sampleRun').disabled}).observe($('sampleRun'),{attributes:true,attributeFilter:['disabled']});
+}else handoff.accept(null);
+const humanBytes=n=>n<1024?n+' B':sizeLabel(n);
+function showRecipe(card,scroll=false){
+  const data=resultSettings.get(card);
+  if(!data)return handoff.reset();
+  const recipe=parseRecipe(data.code);
+  if(!recipe)return handoff.reset();
+  handoff.finish(()=>[
+    humanBytes(data.before)+' → '+humanBytes(data.after),
+    settingsLabel(recipe)+tx('。链接不含图片或文件名。','. Links omit images and names.')
+  ],data.code,'',scroll);
+}
+new MutationObserver(()=>{
+  const first=$('outputDownloadContent').querySelector('.image-output__item');
+  if(first)showRecipe(first);else handoff.reset();
+}).observe($('outputDownloadContent'),{childList:true});
+document.addEventListener('photozip',()=>handoff.track('export'));
 let originalURL;
 const review=$('review');
 review.addEventListener('close',()=>{
@@ -145,7 +327,12 @@ function labelCard(card){
   download.querySelector('span').textContent=tx('下载','Download');
   if(view)view.textContent=tx('对比','Compare');
 }
-document.addEventListener('photoresult',({detail:{card,file}})=>{
+document.addEventListener('photoresult',({detail:{card,file,bytes}})=>{
+  resultSettings.set(card,{before:file.size,after:bytes,code:currentCode});
+  card.querySelector('.image-output__item-download-button').addEventListener('click',()=>{
+    handoff.track('export');
+    showRecipe(card,true);
+  });
   const download=card.querySelector('.image-output__item-download-button');
   const del=card.querySelector('.image-output__item-delete-button');
   card.querySelector('img').alt='';
@@ -179,6 +366,8 @@ function showFailures(){
   );
 }
 document.addEventListener('photostart',()=>{
+  $('incoming').hidden=true;
+  currentCode=recipeCode();
   failures=0;
   showFailures();
 });

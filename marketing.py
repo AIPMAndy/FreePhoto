@@ -11,9 +11,14 @@ HERO = """<a href="#tool" class="skip-link"><span data-en="Skip to images">跳�
  <button id="themeSwitch" onclick="toggleTheme()" aria-label="切换深浅主题" data-en-label="Toggle dark mode"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg></button></nav>
 </header>
 <main class="fp-shell">
+ <div id="incoming" hidden>
+  <strong id="incomingInfo"></strong>
+  <button type="button" id="acceptRecipe"><span data-en="Try on a sample">用样图试压</span></button>
+  <button type="button" id="dismissRecipe" aria-label="关闭提示" data-en-label="Dismiss">×</button>
+ </div>
  <section class="fp-hero">
   <div><h1 id="fp-heading"><span data-en="Compress &amp; convert images">图片压缩与转换</span></h1>
-  <p data-en="Pick your settings, then add one or more images. Everything runs on this device.">先选输出设置，再选图。支持批量处理，照片不上传。</p></div>
+  <p data-en="Set quality or a target size, then choose images. Files stay on this device.">先定画质或目标大小，再选图。支持批量处理，照片不上传。</p></div>
   <a id="jumpResults" href="#outputDownloadContainer"><span data-en="View results">查看结果</span> <span id="compressedImageCount" aria-live="polite">0</span> ↓</a>
  </section>"""
 
@@ -27,7 +32,9 @@ WORKSPACE = """<section class="content" id="tool">
      <div class="file-size left"><span data-en="Before">原图</span> <b id="beforeSize"></b></div>
      <div class="file-size right">JPG <b id="afterSize"></b></div>
     </div>
-    <div class="sample-hint"><span data-en="Slide to compare · Sample JPG quality">滑动对比样图 · JPG 画质</span> <output id="sampleQuality">80%</output></div>
+    <div class="sample-hint"><span data-en="Slide to compare · JPG">滑动对比 · JPG</span> <output id="sampleQuality">80%</output>
+     <button id="sampleRun" disabled data-en="Try sample →">试压样图 →</button>
+    </div>
    </div>
    <div id="compressDropZone">
     <p id="fileIssue" role="status" aria-atomic="true"></p>
@@ -46,6 +53,10 @@ WORKSPACE = """<section class="content" id="tool">
   </div>
   <aside id="selectSettingsSubpage">
    <div class="head"><h2><span data-en="Output settings">输出设置</span></h2><button id="resetSettings" data-en="Reset">重置</button></div>
+   <div class="quickFormats" role="group" aria-label="常用输出设置" data-en-label="Quick output settings">
+    <button id="webPreset" data-en="Web · WebP 80%">网页 · WebP 80%</button>
+    <button id="sizePreset" data-en="Target · JPG 500 KB">目标 · JPG 500 KB</button>
+   </div>
    <fieldset id="compressMethodGroup"><legend><span data-en="Compression">压缩方式</span></legend>
     <div class="choice"><label class="button-card-radio"><input type="radio" name="compressMethod" value="quality" onchange="setCompressMethod(this.value)"><span data-en="Quality">按画质</span></label>
 <label class="button-card-radio"><input type="radio" name="compressMethod" value="limitWeight" onchange="setCompressMethod(this.value)"><span data-en="Target size">按大小</span></label></div>
@@ -72,7 +83,7 @@ WORKSPACE = """<section class="content" id="tool">
 <label class="button-card-radio"><input type="radio" name="formatSelect" value="image/vnd.microsoft.icon" onchange="setConvertMethod(this.value)"><span data-en="ICO">ICO</span></label></div>
    </fieldset>
    <p id="formatHelp"></p>
-   <button id="sampleRun" data-en="Try these settings →">用样图试一次 →</button>
+
   </aside>
  </section>
  <section id="outputDownloadContainer" data-count="0">
@@ -84,6 +95,15 @@ WORKSPACE = """<section class="content" id="tool">
   </div>
   <p id="imageOutputEmptyState" class="is-active" data-en="Your processed images will appear here.">添加图片后，结果会显示在这里。</p>
   <div id="outputDownloadContent"></div>
+  <section id="nextStep" aria-label="成品与分享" data-en-label="Result and sharing" hidden>
+  <div class="outcome" role="status"><strong id="resultTitle"></strong><span id="resultDetail"></span></div>
+  <div class="outActions">
+   <button type="button" id="shareRecipe"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" width="17" height="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14l4-4m-6 1-2 2a4 4 0 0 0 5.65 5.65l2.5-2.5M16 13l2-2a4 4 0 0 0-5.65-5.65l-2.5 2.5"/></svg><span data-en="Copy settings link">复制压缩参数链接</span></button>
+   <button type="button" id="openBrief" aria-haspopup="dialog"><span data-en="Workflow coaching">咨询内容工作流</span> <span aria-hidden="true">↗</span></button>
+  </div>
+  <div id="linkNotice" role="status"></div>
+  <input readonly hidden id="linkText" aria-label="手动复制分享链接" data-en-label="Copy the shared link manually">
+ </section>
  </section>
  <dialog id="review">
   <div class="head"><h2><span data-en="Compare result">对比结果</span></h2><button onclick="this.closest('dialog').close()" autofocus><span data-en="Close">关闭</span> ×</button></div>
@@ -114,6 +134,23 @@ DETAILS = """<section class="fp-faq" id="privacy"><div>
   </div>
   <button id="backToTop">↑ <span data-en="Back to top">回到顶部</span></button>
 </main>
+<dialog id="workBrief" aria-labelledby="briefTitle" aria-describedby="briefIntro">
+ <div class="briefHead"><b>FreePhoto · Andy</b><button type="button" id="closeBrief" aria-label="关闭" data-en-label="Close" autofocus>×</button></div>
+ <h2 id="briefTitle"><span data-en="Streamline image publishing">减少每次发图前的返工</span></h2>
+ <p id="briefIntro"><span data-en="Ask Andy about creator coaching to plan a repeatable workflow from selecting images to publishing.">适合经常跨平台发图的创作者。可向 Andy 咨询个人 AI + IP 陪跑，梳理从选图、处理到发布的工作流程。</span></p>
+ <label><span data-en="What do you need?">想解决的问题</span><select id="briefGoal" required><option value="" data-en="Select one">请选择</option><option value="1" data-en="multi-platform image preparation">跨平台配图流程</option><option value="2" data-en="a creator workflow">个人内容生产流程</option><option value="3" data-en="a publishing and review process">发布与复盘</option></select></label>
+ <div class="briefPair">
+ <label><span data-en="Publishing volume">发布量</span><select id="briefScale" required><option value="" data-en="Select one">请选择</option><option value="1" data-en="1–3 posts per week">每周发布 1–3 次</option><option value="2" data-en="4–10 posts per week">每周发布 4–10 次</option><option value="3" data-en="over 10 posts per week">每周发布超过 10 次</option><option value="4" data-en="preparing to launch">准备开始发布</option></select></label>
+ <label><span data-en="Target start">希望何时开始</span><select id="briefWhen" required><option value="" data-en="Select one">请选择</option><option value="1" data-en="this week">本周</option><option value="2" data-en="this month">本月</option><option value="3" data-en="within three months">三个月内</option></select></label>
+ </div>
+ <textarea id="draft" readonly rows="4" aria-label="咨询需求草稿" data-en-label="Consultation draft" hidden></textarea>
+ <p class="briefTerms"><span data-en="Drafted on this device. Nothing is sent automatically. Scope and fees are agreed separately.">本机生成草稿，不会自动发送。服务范围和费用沟通后确认。</span></p>
+ <div class="outActions">
+ <button type="button" id="copyBrief" disabled><span data-en="Copy brief">复制咨询需求</span></button>
+ <a id="consultLink" href="https://metaver.vip/services#consult" target="_blank" rel="noopener noreferrer"><span data-en="Contact Andy">到官网咨询</span> ↗</a>
+ </div>
+ <div id="briefStatus" role="status"></div>
+</dialog>
 <footer class="credits fp-shell" id="contact">
   <div class="fp-contact">
     <div class="byline"><b>FreePhoto</b> <span data-en="by Andy">由 Andy 制作</span></div>
@@ -148,9 +185,24 @@ def patch_controls(target: Path) -> None:
     ui.write_text(source, encoding='utf-8')
     engine=target/'assets/js/compression.js'
     source=engine.read_text(encoding='utf-8')
+    # HEIC libraries are over 6 MB combined. Keep them in the offline cache,
+    # but only instantiate their decoders when a HEIC file reaches the queue.
+    globals_file=target/'assets/js/global.js'
+    g=globals_file.read_text(encoding='utf-8')
+    g=g.replace('heicTo: window.HeicTo,','heicTo: null,').replace('libheif: ({ HeifDecoder } = libheif()),','libheif: null,')
+    globals_file.write_text(g,encoding='utf-8')
+    util=target/'assets/js/utilities.js'
+    util.write_text(util.read_text(encoding='utf-8').replace('lib.heicTo.isHeic(file) && isHeicExt(file)','isHeicExt(file)'),encoding='utf-8')
+    source=source.replace('  if (!isFileTypeSupported(file.type, file)) {','''  if (isHeicExt(file) || ['image/heif','image/heic'].includes(file.type)) {
+    const request=state.controller;
+    try { await loadHeicTools(); }
+    catch (error) { if (request.signal.aborted || state.controller!==request) return; throw error; }
+    if(request.signal.aborted || state.controller!==request)return;
+  }
+  if (!isFileTypeSupported(file.type, file)) {''')
     source=source.replace('ui.output.content.prepend(wrapper.firstChild);','''const card = wrapper.firstChild;
   ui.output.content.prepend(card);
-  document.dispatchEvent(new CustomEvent("photoresult", {detail:{card,file}}));''')
+  document.dispatchEvent(new CustomEvent("photoresult", {detail:{card,file,bytes:output.size}}));''')
     source=source.replace('  console.log("Input file: ", file);','')
     source=source.replace('  compressImageQueue();','  compressImageQueue().catch(failedPhoto);')
     source=source.replace('async function compressImageQueue() {','''function failedPhoto() {
@@ -178,6 +230,27 @@ async function compressImageQueue() {''')
     # Compute savings from raw byte counts, even for images under 1 KB.
     source=source.replace('const inputFileSize = parseFloat((file.size / 1024 / 1024).toFixed(3));','const inputFileSize = file.size;')
     source=source.replace('const outputFileSize = parseFloat((output.size / 1024 / 1024).toFixed(3));','const outputFileSize = output.size;')
+    source+='''
+// Classic scripts are intentional here: both bundled decoders expose browser globals.
+let heicLoading;
+function loadHeicTools(){
+  if(heicLoading)return heicLoading;
+  const load=name=>new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src=new URL('./assets/vendor/'+name+'.js',document.baseURI).href;
+    script.onload=resolve;
+    script.onerror=()=>{script.remove();reject(new Error('HEIC decoder unavailable'))};
+    document.head.append(script);
+  });
+  heicLoading=(async()=>{
+    if(!window.HeicTo)await load('heic-to');
+    if(!window.libheif)await load('libheif');
+    lib.heicTo=window.HeicTo;
+    lib.libheif=window.libheif();
+  })().catch(error=>{heicLoading=null;throw error});
+  return heicLoading;
+}
+'''
     engine.write_text(source, encoding='utf-8')
     helpers=target/'assets/js/helpers.js'
     source=helpers.read_text(encoding='utf-8').replace('if (fileSizeInMB < 1) {','''if (fileSize < 1024) {
@@ -193,6 +266,7 @@ async function compressImageQueue() {''')
     const counts=message.match(/[0-9]+/g);
     notice.textContent = counts ? `Downloaded ${counts[0]}, skipped ${counts[1]}. Retry skipped images separately.` : "Could not create ZIP. Check the images and retry.";
   } else notice.textContent = message;''')
+    source=source.replace('await triggerDownload(zipBlob, finalName);','await triggerDownload(zipBlob, finalName);document.dispatchEvent(new Event("photozip"));')
     downloads.write_text(source, encoding='utf-8')
 
 
@@ -212,6 +286,11 @@ def enhance_website(target: Path) -> None:
         source=source.replace('const theme = localStorage.getItem("theme") || "theme-light";','let theme = "theme-light"; try {theme = localStorage.getItem("theme") || theme;}catch{}')
         source=source.replace('await navigator.serviceWorker.register("./service-worker.js");','await navigator.serviceWorker.register("./service-worker.js").catch(()=>null);\n            if (!registration) return;')
         source=source.replace('if (!refreshing) {','if (!refreshing && !app.state.isCompressing && !app.state.outputImageCount) {')
+        for library in ('heic-to','libheif'):
+            tag=f'<script type="text/javascript" src="./assets/vendor/{library}.js"></script>'
+            if tag not in source:
+                raise RuntimeError(f'Expected HEIC decoder script missing: {library}')
+            source=source.replace(tag,'')
         patch_controls(target)
     else:
         source=source.replace(start,HERO+'<div class="content" id="tool">',1).replace(end,DETAILS+end,1)
@@ -266,7 +345,7 @@ def enhance_website(target: Path) -> None:
             raise RuntimeError("Required PWA asset list entry missing")
         service_worker.write_text(sw.replace(marker, marker + '\n  "./freephoto-site.css",\n  "./freephoto-contact.js",', 1),encoding="utf-8")
     (target / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://aipmandy.github.io/FreePhoto/sitemap.xml\n",encoding="utf-8")
-    (target / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>https://aipmandy.github.io/FreePhoto/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>\n</urlset>\n',encoding="utf-8")
+    (target / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>https://aipmandy.github.io/FreePhoto/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>\n</urlset>\n',encoding="utf-8")
     shutil.copyfile(Path(__file__).with_name("llms.txt"), target / "llms.txt")
     for asset in ("freephoto-og.png", "freephoto-apple-touch-icon.png"):
         shutil.copy2(Path(__file__).with_name(asset), target / asset)
