@@ -1,49 +1,42 @@
-/* FreePhoto official contact control. Does not transmit any photo data. */
-(() => {
-  'use strict';
-  const button = document.getElementById('fp-copy-wechat');
-  const status = document.getElementById('fp-copy-status');
-  if (!button || !status) return;
-  const wechatId = button.getAttribute('data-wechat-id') || '';
-  if (!/^[A-Za-z][A-Za-z0-9_-]{5,19}$/.test(wechatId)) {
-    button.disabled = true;
-    status.textContent = '微信号暂不可用，请从个人官网联系。';
-    return;
-  }
-  async function copyText(value) {
-    if (navigator.clipboard && window.isSecureContext) {
-      try {
-        await navigator.clipboard.writeText(value);
-        return true;
-      } catch (_) { /* Try legacy fallback. */ }
+(()=>{
+const tx = (zh, english) => document.documentElement.lang==='en'?english:zh;
+async function copyPublicText(value) {
+  try {
+    if (navigator.clipboard?.writeText && window.isSecureContext) {
+      await navigator.clipboard.writeText(value);
+      return true;
     }
-    const temporary = document.createElement('textarea');
-    temporary.value = value;
-    temporary.setAttribute('readonly', '');
-    temporary.setAttribute('aria-hidden', 'true');
-    temporary.style.position = 'fixed';
-    temporary.style.top = '-9999px';
-    document.body.appendChild(temporary);
-    temporary.focus();
-    temporary.select();
-    let copied = false;
-    try { copied = document.execCommand('copy'); } catch (_) { copied = false; }
-    temporary.remove();
-    button.focus();
-    return copied;
-  }
-  button.addEventListener('click', async () => {
-    button.disabled = true;
-    try {
-      const copied = await copyText(wechatId);
-      status.textContent = copied
-        ? '已复制微信号 ' + wechatId + '，打开微信搜索添加即可。'
-        : '复制失败，请长按选择微信号 ' + wechatId + ' 进行复制。';
-      if (copied) button.textContent = '复制成功 ✓';
-    } catch (_) {
-      status.textContent = '复制失败，请手动复制微信号 ' + wechatId + '。';
-    } finally {
-      button.disabled = false;
-    }
+    const field = document.createElement('textarea');
+    field.className='temporary-copy';
+    field.readOnly=true;
+    field.value=value;
+    const active=document.activeElement;
+    document.body.append(field);
+    field.select();
+    try { return document.execCommand('copy'); }
+    finally { field.remove(); active?.focus({preventScroll:true}); }
+  } catch { return false; }
+}
+document.querySelector('[data-copy-wechat]').addEventListener('click',async()=>{
+  const success = await copyPublicText('AIPMAndy');
+  document.querySelector('[data-copy-feedback]').textContent=success
+    ? tx('已复制微信号 AIPMAndy','Copied WeChat ID AIPMAndy')
+    : tx('复制未成功，请长按或选中 AIPMAndy 手动复制。','Select or press and hold AIPMAndy to copy it manually.');
+});
+const shareButton=document.getElementById('shareTool');
+if (shareButton) {
+  let timer;
+  const feedback = document.createElement('span');
+  feedback.className='share-feedback';
+  feedback.setAttribute('role','status');
+  document.body.append(feedback);
+  shareButton.addEventListener('click',async()=>{
+    const url=document.querySelector('link[rel=canonical]').href;
+    const success=await copyPublicText(url);
+    feedback.textContent=success ? tx('已复制工具网址，未包含图片。','Tool link copied. No images included.') : tx('请手动复制 ','Copy manually ')+url;
+    clearTimeout(timer);
+    timer=setTimeout(()=>feedback.textContent='',success?2800:12000);
   });
+}
+
 })();

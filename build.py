@@ -37,7 +37,7 @@ def patch_site(target: Path) -> None:
     html = html.replace('alt="MAZANOKE logo"', 'alt="FreePhoto"')
     html = html.replace('href="/manifest.json"','href="./manifest.json"')
     html = html.replace('navigator.serviceWorker.register("/service-worker.js")', 'navigator.serviceWorker.register("./service-worker.js")')
-    html = html.replace('<meta name="theme-color" content="#191919" />', '<meta name="theme-color" content="#F7F8F3" />')
+    html = html.replace('<meta name="theme-color" content="#191919" />', '<meta name="theme-color" content="#f5f7fc" />')
     marker = '<link rel="stylesheet" type="text/css" href="./assets/css/style.css" />'
     if marker not in html:
         raise RuntimeError('Cannot find upstream CSS link')
@@ -52,7 +52,7 @@ def patch_site(target: Path) -> None:
 
     manifest_path = target/'manifest.json'
     manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
-    manifest.update(name='FreePhoto · 私密图片工具', short_name='FreePhoto', description='免费、本地、开源的图片处理工具',start_url='./',background_color='#F7F8F3',theme_color='#F7F8F3')
+    manifest.update(name='FreePhoto · 私密图片工具', short_name='FreePhoto', description='免费、本地、开源的图片处理工具',start_url='./',background_color='#f5f7fc',theme_color='#f5f7fc')
     for icon in manifest.get('icons', []):
         icon['src'] = icon['src'].lstrip('/')
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
@@ -60,11 +60,15 @@ def patch_site(target: Path) -> None:
     if sw_path.exists():
         sw = sw_path.read_text(encoding='utf-8')
         # Base-path-safe PWA assets and versioned cache for FreePhoto release.
-        sw = sw.replace('const APP_VERSION = "v1.1.7";', 'const APP_VERSION = "freephoto-0.1.0";')
+        sw = sw.replace('const APP_VERSION = "v1.1.7";', 'const APP_VERSION = "freephoto-0.2.1";')
         sw = sw.replace('mazanoke-cache-', 'freephoto-cache-')
         sw = sw.replace('"/",', '"./",')
         sw = re.sub(r'(?<=")/(?!/)(?=[^"\n]+")', './', sw)
         sw = sw.replace('"./index.html",', '"./index.html",\n  "./freephoto-theme.css",\n  "./freephoto-i18n.js",')
+        # Cache every asset needed by the offline workspace, including the TIFF decoder.
+        offline = ['freephoto-mark.svg', 'manifest.json', 'freephoto-apple-touch-icon.png', 'assets/vendor/utif.js']
+        offline += [f.relative_to(target).as_posix() for f in sorted((target/'assets/fonts').glob('*/*.woff2'))]
+        sw = sw.replace('const urlsToCache = [', 'const urlsToCache = [' + ','.join(json.dumps('./'+name) for name in offline) + ',')
         sw_path.write_text(sw, encoding='utf-8')
     global_js = target/'assets/js/global.js'
     if global_js.exists():

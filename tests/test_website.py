@@ -44,7 +44,7 @@ class WebsiteTests(unittest.TestCase):
             self.assertTrue((root/"freephoto-contact.js").is_file())
             self.assertIn("freephoto-contact.js",(root/"service-worker.js").read_text(encoding="utf-8"))
             self.assertEqual((root/"llms.txt").read_bytes(), (Path(__file__).resolve().parents[1]/"llms.txt").read_bytes())
-            for marker in ('https://www.a6no1.cn/', 'https://metaver.vip/services', 'href="https://aipmandy.github.io/FreePhoto/llms.txt"'):
+            for marker in ('href="https://x.com/AIPMAndy"', 'https://www.a6no1.cn/', 'https://metaver.vip/services', 'href="https://aipmandy.github.io/FreePhoto/llms.txt"'):
                 self.assertIn(marker, text)
             self.assertIn("GPL-3.0", (root/"llms.txt").read_text(encoding="utf-8"))
             self.assertTrue((root/".nojekyll").exists())

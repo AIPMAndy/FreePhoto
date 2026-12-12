@@ -56,6 +56,8 @@ def validate(data,fmt,size):
 
 def format_test(page,url,jpg,green):
     page.goto(url,wait_until='domcontentloaded')
+    assert page.locator('html').get_attribute('lang')=='en'
+    assert page.locator('#fp-heading').inner_text()=='Compress & convert images'
     page.evaluate("setConvertMethod('image/webp')")
     page.locator('#compress').set_input_files(str(jpg))
     output=page.locator('.image-output__item-download-button').first
@@ -106,9 +108,9 @@ def main():
         with sync_playwright() as p:
             browser=p.chromium.launch(headless=True)
             try:
-                for label,fn in [('formats',lambda pg:format_test(pg,url,jpg,green)),
-                                 ('zip',lambda pg:zip_test(pg,url,[green,red,blue]))]:
-                    ctx=browser.new_context(accept_downloads=True,service_workers='block')
+                for label,locale,fn in [('formats','en-US',lambda pg:format_test(pg,url,jpg,green)),
+                                 ('zip','zh-CN',lambda pg:zip_test(pg,url,[green,red,blue]))]:
+                    ctx=browser.new_context(locale=locale,accept_downloads=True,service_workers='block')
                     page=ctx.new_page();external=[]
                     def audit(req):
                         u=urlsplit(req.url)
