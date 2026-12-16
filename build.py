@@ -48,7 +48,10 @@ def patch_site(target: Path) -> None:
     html = html.replace(scripts, scripts + '\n    <script defer src="./freephoto-i18n.js"></script>', 1)
     html = html.replace('<span>created by civilblur</span>', '<span>原始引擎 MAZANOKE © civilblur · FreePhoto 改造版</span>')
     html = html.replace('Install MAZANOKE', '安装 FreePhoto')
+    if '</head>' in html and 'site-analytics.js' not in html:
+        html = html.replace('</head>', '  <script src="./site-analytics.js" defer></script>\n</head>', 1)
     index.write_text(html, encoding='utf-8')
+    shutil.copy2(BASE/'site-analytics.js', target/'site-analytics.js')
 
     manifest_path = target/'manifest.json'
     manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
