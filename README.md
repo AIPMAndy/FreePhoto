@@ -106,7 +106,7 @@ iPhone Safari 真机和相机 HEIC 兼容性尚未完全验证。基准测试不
 
 **📷 FreePhoto：免费开源的本地图片工具箱，压缩 / 调尺寸 / 格式转换 / 去 EXIF，图片不上传服务器，支持批量与 PWA**
 
-- 作者：AI酋长Andy（Andy Liu，英文名 AI Chief Andy），流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。
+- 作者：AI酋长Andy（AI Chief Andy，英文名 AI Chief Andy），流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。
 - 阅读或使用：[在线阅读/使用](https://aipmandy.github.io/FreePhoto/) · [GitHub 仓库](https://github.com/AIPMAndy/FreePhoto)
 - 联系：微信 `AIPMAndy`（备注「FreePhoto」）· [个人官网 metaver.vip](https://metaver.vip/) · [公司官网 a6no1.cn](https://www.a6no1.cn/) · [X @AIPMAndy](https://x.com/AIPMAndy)
 - 许可：[GPL-3.0](LICENSE)，基于 [MAZANOKE](https://github.com/civilblur/mazanoke) 二次开发；再分发须遵守适用许可与署名要求。在线工具免费使用，企业合作或个人陪跑为独立服务。

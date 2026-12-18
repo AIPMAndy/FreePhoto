@@ -18,7 +18,7 @@ HERO = """<a href="#tool" class="skip-link"><span data-en="Skip to images">跳�
  </div>
  <section class="fp-hero">
   <div><h1 id="fp-heading"><span data-en="Compress &amp; convert images">图片压缩与转换</span></h1>
-  <p class="fp-byline" data-en="AI Chief Andy (Andy Liu) · Founder, Xingjue Technology · Updated 2026-12-18">AI 酋长 Andy（刘佐立）· 星觉科技创始人 · 2026-12-18 更新</p>
+  <p class="fp-byline" data-en="AI Chief Andy · Founder, Xingjue Technology · Updated 2026-12-18">AI 酋长 Andy · 星觉科技创始人 · 2026-12-18 更新</p>
   <p data-en="Set quality or a target size, then choose images. Files stay on this device.">先定画质或目标大小，再选图。支持批量处理，照片不上传。</p>
   <div class="quick-answer"><strong>IN SHORT</strong><p data-en="FreePhoto is a free browser image compressor: batch-compress, resize and convert JPG, PNG, WebP or HEIC locally. Files are not uploaded, there is no signup, and re-encoding usually strips EXIF.">FreePhoto 是免费在线图片压缩工具：批量压缩、改尺寸、JPG / PNG / WebP / HEIC 转格式都在浏览器本机完成，不上传、免注册，重新编码通常会清除 EXIF。</p></div></div>
   <a id="jumpResults" href="#outputDownloadContainer"><span data-en="View results">查看结果</span> <span id="compressedImageCount" aria-live="polite">0</span> ↓</a>
@@ -125,11 +125,11 @@ DETAILS = """<section class="fp-evidence" id="evidence" aria-labelledby="evidenc
       <tr><th scope="row"><span data-en="Price">价格</span></th><td><span data-en="0 CNY, no signup, no watermark, no usage cap">0 元，免注册、无水印、无次数限制</span></td></tr>
       <tr><th scope="row"><span data-en="Where files go">文件去向</span></th><td><span data-en="Compression and conversion run locally in your browser; the page has no file upload endpoint">压缩与转格式在浏览器本地完成，页面不设文件上传接口</span></td></tr>
       <tr><th scope="row"><span data-en="Formats">支持格式</span></th><td><span data-en="JPG, PNG, WebP, ICO output; HEIC, AVIF, GIF, SVG and TIFF input depending on the device">输出 JPG / PNG / WebP / ICO；HEIC / AVIF / GIF / SVG / TIFF 输入取决于设备</span></td></tr>
-      <tr><th scope="row"><span data-en="Author">作者</span></th><td><span data-en="AI Chief Andy (Andy Liu), founder of Xingjue Technology, based on the GPL-3.0 MAZANOKE engine by civilblur">AI 酋长 Andy（刘佐立），星觉科技创始人；基于 civilblur 的 GPL-3.0 开源引擎 MAZANOKE 改造</span></td></tr>
+      <tr><th scope="row"><span data-en="Author">作者</span></th><td><span data-en="AI Chief Andy, founder of Xingjue Technology, based on the GPL-3.0 MAZANOKE engine by civilblur">AI 酋长 Andy，星觉科技创始人；基于 civilblur 的 GPL-3.0 开源引擎 MAZANOKE 改造</span></td></tr>
       <tr><th scope="row"><span data-en="Honest limits">诚实边界</span></th><td><span data-en="Re-encoding may increase file size for small or already-optimized images; keep the original and inspect the export">重新编码可能让已优化的小图变大；请保留原图并检查导出副本</span></td></tr>
     </tbody>
   </table>
-  <p class="fp-bio" data-en="Written by AI Chief Andy (Andy Liu), founder of Xingjue Technology and a former AI product lead at Tencent and Baidu.">作者：AI 酋长 Andy（刘佐立），星觉科技创始人，曾在腾讯、百度负责 AI 产品落地。</p>
+  <p class="fp-bio" data-en="Written by AI Chief Andy, founder of Xingjue Technology and a former AI product lead at Tencent and Baidu.">作者：AI 酋长 Andy，星觉科技创始人，曾在腾讯、百度负责 AI 产品落地。</p>
 </section>
 <section class="fp-faq" id="privacy"><div>
   <h2 id="faq-heading"><span data-en="How it works">使用说明</span></h2>
@@ -324,7 +324,7 @@ def enhance_website(target: Path) -> None:
     source = source.replace('</head>', '''<link rel="canonical" href="https://aipmandy.github.io/FreePhoto/" />
     <link rel="alternate" type="text/plain" href="https://aipmandy.github.io/FreePhoto/llms.txt" title="llms.txt" />
     <meta name="keywords" content="免费图片压缩,在线图片压缩,图片格式转换,WebP转换,HEIC转JPG,调整图片尺寸,批量压缩图片,去除EXIF,本地图片处理,FreePhoto" />
-    <meta name="author" content="AI 酋长 Andy（刘佐立）" />
+    <meta name="author" content="AI 酋长 Andy" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="FreePhoto" />
     <meta property="og:locale" content="zh_CN" data-en-content="en_US">
@@ -342,7 +342,7 @@ def enhance_website(target: Path) -> None:
     <meta name="twitter:creator" content="@AIPMAndy" />
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [
       {"@type": ["WebApplication", "SoftwareApplication"], "@id": "https://aipmandy.github.io/FreePhoto/#app", "name": "FreePhoto", "url": "https://aipmandy.github.io/FreePhoto/", "image": "https://aipmandy.github.io/FreePhoto/freephoto-og.png", "description": "免费、本地、开源的图片工具箱：图片压缩、调整尺寸、格式转换与 EXIF 清理，图片在浏览器本地处理。", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web", "inLanguage": ["zh-CN", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "license": "https://www.gnu.org/licenses/gpl-3.0.html", "isBasedOn": "https://github.com/civilblur/mazanoke", "sameAs": ["https://github.com/AIPMAndy/FreePhoto"], "author": {"@id": "https://metaver.vip/#person"}, "publisher": {"@id": "https://www.a6no1.cn/#organization"}},
-      {"@type": "Person", "@id": "https://metaver.vip/#person", "name": "AI 酋长 Andy", "alternateName": ["刘佐立", "AI Chief Andy", "Andy Liu", "AIPMAndy"], "url": "https://metaver.vip/", "sameAs": ["https://x.com/AIPMAndy", "https://github.com/AIPMAndy", "https://metaver.vip/"], "jobTitle": "星觉科技创始人", "worksFor": {"@id": "https://www.a6no1.cn/#organization"}},
+      {"@type": "Person", "@id": "https://metaver.vip/#person", "name": "AI 酋长 Andy", "alternateName": ["AI Chief Andy", "AIPMAndy"], "url": "https://metaver.vip/", "sameAs": ["https://x.com/AIPMAndy", "https://github.com/AIPMAndy", "https://metaver.vip/"], "jobTitle": "星觉科技创始人", "worksFor": {"@id": "https://www.a6no1.cn/#organization"}},
       {"@type": "Organization", "@id": "https://www.a6no1.cn/#organization", "name": "上海安迪星觉科技有限公司", "url": "https://www.a6no1.cn/", "founder": {"@id": "https://metaver.vip/#person"}, "sameAs": ["https://a.a6no1.cn/", "https://game.a6no1.cn/", "https://k.a6no1.cn/"]},
       {"@type": "Article", "@id": "https://aipmandy.github.io/FreePhoto/#article", "headline": "免费在线压缩图片 2026：批量压缩、改尺寸、转格式", "description": "FreePhoto 免费在线压缩图片：批量压缩、改尺寸、转格式并去除 EXIF，浏览器本地处理不上传。", "inLanguage": "zh-CN", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@id": "https://metaver.vip/#person"}, "publisher": {"@id": "https://www.a6no1.cn/#organization"}, "mainEntityOfPage": {"@id": "https://aipmandy.github.io/FreePhoto/"}},
       {"@type": "FAQPage", "@id": "https://aipmandy.github.io/FreePhoto/#faq", "mainEntity": [{"@type": "Question", "name": "图片会发送到服务器吗？", "acceptedAnswer": {"@type": "Answer", "text": "产品图像处理逻辑运行在浏览器本地，不设文件上传接口。页面及依赖代码首次加载仍会通过网络传输；请在可信的部署来源使用。"}}, {"@type": "Question", "name": "支持哪些图片格式？", "acceptedAnswer": {"@type": "Answer", "text": "常见 JPG、PNG、WebP 图片可以直接处理。支持部分 HEIC、AVIF、GIF、SVG、TIFF 等图片输入，实际以浏览器和设备能力为准；部分动画只处理静态帧。"}}, {"@type": "Question", "name": "为什么图片压缩后反而更大？", "acceptedAnswer": {"@type": "Answer", "text": "取决于原图格式、清晰度、尺寸和输出编码方式。可尝试调整画质或选择 WebP；重要图片请保留原件并检查输出效果。"}}, {"@type": "Question", "name": "开源协议和项目来源是什么？", "acceptedAnswer": {"@type": "Answer", "text": "FreePhoto 基于 MAZANOKE 的 GPL-3.0 代码改造。感谢原作者 civilblur 及依赖项目贡献者。"}}, {"@type": "Question", "name": "FreePhoto 和 FreeKit 是什么关系？", "acceptedAnswer": {"@type": "Answer", "text": "FreePhoto 是独立图片工具站；k.a6no1.cn 的 FreeKit 是免费工具总目录，还收录截图打码 FreeRedact 与 JSONL 校验 FreeJSONL。"}}]}
