@@ -213,3 +213,16 @@ summary{font-weight:600;padding:13px 0}
  #nextStep .outActions{margin:0}#linkNotice,#linkText{grid-column:1/-1}
 }
 @media(max-width:480px){.quickFormats button{font-size:12px;padding-inline:5px}}
+
+/* 7-part SEO/GEO blocks */
+.fp-byline{margin:.35rem 0 .2rem;font-size:.88rem;color:#5b6475}
+.quick-answer{border:1px solid #dbe2f0;border-radius:14px;padding:.85rem 1rem;margin:.9rem 0 0;background:#f8faff;max-width:54rem}
+.quick-answer strong{display:block;font-size:.72rem;letter-spacing:.08em;color:#284fe6;margin-bottom:.35rem}
+.quick-answer p{margin:0;line-height:1.65;font-size:.95rem}
+.fp-evidence{margin:2.5rem 0 0;padding:1.4rem 0;border-top:1px solid #e3e8f2}
+.fp-evidence h2{font-size:1.25rem;margin:0 0 .7rem}
+.fp-evidence table{width:100%;border-collapse:collapse;font-size:.92rem}
+.fp-evidence th,.fp-evidence td{text-align:left;vertical-align:top;padding:.55rem .6rem;border-bottom:1px solid #e3e8f2}
+.fp-evidence th{width:26%;font-weight:600}
+.fp-bio{margin:.8rem 0 0;color:#5b6475;font-size:.9rem;line-height:1.6}
+@media(max-width:600px){.fp-evidence th{width:34%}}
